@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Builder</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Portfolio<span>Builder</span></h1>
+            <ul class="nav-menu">
+                <li><a href="#" id="dashboard-link">Dashboard</a></li>
+                <li><a href="#" id="portfolio-link">My Portfolio</a></li>
+                <li><a href="#" id="logout-btn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+    <main>
+        <!-- Login/Register Section -->
+        <section id="auth-section" class="section active">
+            <div class="auth-container">
+                <div class="auth-form" id="login-form">
+                    <h2>Login to Your Account</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <input type="email" id="login-email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="login-password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Login</button>
+                    </form>
+                    <p>Don't have an account? <a href="#" id="show-register">Register here</a></p>
+                </div>
+
+                <div class="auth-form" id="register-form" style="display: none;">
+                    <h2>Create New Account</h2>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <input type="text" id="register-name" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="register-email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="register-password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Register</button>
+                    </form>
+                    <p>Already have an account? <a href="#" id="show-login">Login here</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="section">
+            <div class="container">
+                <h2>Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3>Portfolio Views</h3>
+                        <p id="view-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Projects</h3>
+                        <p id="project-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Skills</h3>
+                        <p id="skill-count">0</p>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary" id="edit-portfolio-btn">Edit Portfolio</button>
+                    <button class="btn-secondary" id="preview-portfolio-btn">Preview Portfolio</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Editor Section -->
+        <section id="editor-section" class="section">
+            <div class="container">
+                <h2>Edit Your Portfolio</h2>
+                
+                <!-- Personal Information -->
+                <div class="editor-section">
+                    <h3>Personal Information</h3>
+                    <form id="personal-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="personal-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Job Title</label>
+                                <input type="text" id="personal-title" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Bio</label>
+                            <textarea id="personal-bio" rows="4"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="personal-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="personal-phone">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="personal-location">
+                        </div>
+                        <button type="submit" class="btn-primary">Save Personal Info</button>
+                    </form>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="editor-section">
+                    <h3>Skills</h3>
+                    <form id="skills-form">
+                        <div class="form-group">
+                            <label>Add Skill</label>
+                            <div class="input-group">
+                                <input type="text" id="skill-input" placeholder="e.g., JavaScript, React, Node.js">
+                                <button type="submit" class="btn-primary">Add Skill</button>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="skills-list" class="skills-container"></div>
+                </div>
+
+                <!-- Projects Section -->
+                <div class="editor-section">
+                    <h3>Projects</h3>
+                    <form id="project-form">
+                        <div class="form-group">
+                            <label>Project Title</label>
+                            <input type="text" id="project-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="project-description" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Technologies Used</label>
+                            <input type="text" id="project-technologies" placeholder="e.g., HTML, CSS, JavaScript">
+                        </div>
+                        <div class="form-group">
+                            <label>Project URL</label>
+                            <input type="url" id="project-url">
+                        </div>
+                        <button type="submit" class="btn-primary">Add Project</button>
+                    </form>
+                    <div id="projects-list" class="projects-container"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary" id="save-portfolio-btn">Save Portfolio</button>
+                    <button class="btn-secondary" id="back-to-dashboard">Back to Dashboard</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Preview Section -->
+        <section id="preview-section" class="section">
+            <div class="container">
+                <div class="preview-header">
+                    <h2>Portfolio Preview</h2>
+                    <button class="btn-primary" id="back-from-preview">Back to Dashboard</button>
+                </div>
+                <div class="portfolio-preview">
+                    <div class="portfolio-header">
+                        <h1 id="preview-name">Your Name</h1>
+                        <h2 id="preview-title">Your Title</h2>
+                        <p id="preview-bio">Your bio will appear here...</p>
+                    </div>
+                    
+                    <div class="portfolio-section">
+                        <h3>Contact Information</h3>
+                        <div class="contact-info">
+                            <p><i class="fas fa-envelope"></i> <span id="preview-email">email@example.com</span></p>
+                            <p><i class="fas fa-phone"></i> <span id="preview-phone">+1234567890</span></p>
+                            <p><i class="fas fa-map-marker-alt"></i> <span id="preview-location">Your Location</span></p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-section">
+                        <h3>Skills</h3>
+                        <div id="preview-skills" class="skills-preview"></div>
+                    </div>
+
+                    <div class="portfolio-section">
+                        <h3>Projects</h3>
+                        <div id="preview-projects" class="projects-preview"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>
